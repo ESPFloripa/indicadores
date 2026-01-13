@@ -141,7 +141,7 @@
         const ProgressBar = ({ current, total }) => {
             const percentage = Math.round((current / total) * 100);
             return (
-                <div className="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+                <div className="w-full bg-gray-200 rounded-full h-2.5 mb-4">
                     <div className="bg-teal-600 h-2.5 rounded-full transition-all duration-500 ease-in-out" style={{ width: `${percentage}%` }}></div>
                     <div className="text-right text-xs text-gray-500 mt-1">{percentage}% Concluído</div>
                 </div>
@@ -498,27 +498,39 @@
             return (
                 <div className="min-h-screen flex flex-col">
                     {/* Header */}
-                    <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
-                        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+                    <header className="bg-white border-b border-gray-200 sticky top-0 z-50 relative overflow-hidden">
+                        {/* Imagem de fundo do cabeçalho */}
+                        <div 
+                            className="absolute inset-0 z-0" 
+                            style={{ 
+                                backgroundImage: "url('https://i.imgur.com/WdIDZIQ.png')", 
+                                backgroundSize: 'cover', 
+                                backgroundPosition: 'center' 
+                            }}
+                        ></div>
+                        {/* Overlay para garantir legibilidade do texto */}
+                        <div className="absolute inset-0 bg-white/25 z-0"></div>
+
+                        <div className="max-w-5xl mx-auto px-4 h-32 flex items-center justify-between relative z-10">
                             <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold">SP</div>
+                                <div className="w-8 h-8 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">ESP</div>
                                 <div>
                                     <h1 className="text-sm font-bold text-gray-800 uppercase tracking-tight">Escola de Saúde Pública</h1>
-                                    <p className="text-xs text-gray-500">Florianópolis</p>
+                                    <p className="text-xs text-gray-800 font-semibold shadow-white drop-shadow-sm">Florianópolis</p>
                                 </div>
                             </div>
-                            <div className="text-xs md:text-sm text-gray-500 text-right hidden md:block">
+                            <div className="text-xs md:text-sm text-gray-800 font-medium text-right hidden md:block drop-shadow-sm">
                                 Especialização em Liderança e Gestão em Saúde
                             </div>
                         </div>
                     </header>
 
                     {/* Main Content Area */}
-                    <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-8">
+                    <main className="flex-1 max-w-5xl mx-auto w-full px-4 py-4">
                         
                         {/* Progress */}
-                        <div className="mb-8">
-                            <div className="flex justify-between items-end mb-2">
+                        <div className="mb-4">
+                            <div className="flex justify-between items-end mb-1">
                                 <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Seu Progresso</h2>
                             </div>
                             <ProgressBar current={completedItems.length} total={totalItems} />
